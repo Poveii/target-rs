@@ -1,6 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Text, View } from "react-native";
 
+import { Summary, SummaryProps } from "../Summary";
 import { Separator } from "../Separator";
 
 import { colors } from "@/theme/colors";
@@ -8,6 +9,8 @@ import { styles } from "./styles";
 
 export type HomeHeaderProps = {
   total: string
+  input: SummaryProps
+  output: SummaryProps
 }
 
 type Props = {
@@ -26,6 +29,19 @@ export function HomeHeader({ data }: Props) {
       </View>
 
       <Separator color={colors.blue[400]} />
+
+      <View style={styles.summary}>
+        <Summary
+          data={data.input}
+          icon={{ name: "arrow-upward", color: colors.green[500] }}
+        />
+
+        <Summary
+          isLeft
+          data={data.output}
+          icon={{ name: "arrow-downward", color: colors.red[400] }}
+        />
+      </View>
     </LinearGradient>
   )
 }

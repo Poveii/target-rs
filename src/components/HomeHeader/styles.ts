@@ -21,4 +21,10 @@ export const styles = StyleSheet.create({
     fontFamily: fontFamily.medium,
     color: colors.white,
   },
+  summary: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 12,
+  },
 });
