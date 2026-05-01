@@ -1,12 +1,17 @@
+import { useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 
+import { TransactionType } from "@/components/TransactionType";
 import { CurrencyInput } from "@/components/CurrencyInput";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 
+import { TransactionTypes } from "@/utils/TransactionTypes";
+
 export default function Transaction() {
+  const [type, setType] = useState(TransactionTypes.Input);
   const params = useLocalSearchParams<{ id: string }>();
 
   return (
@@ -17,6 +22,8 @@ export default function Transaction() {
       />
 
       <View style={{ marginTop: 32, gap: 24 }}>
+        <TransactionType selected={type} onChange={setType} />
+
         <CurrencyInput label="Valor (R$)" value={0} />
 
         <Input
