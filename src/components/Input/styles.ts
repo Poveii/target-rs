@@ -5,7 +5,7 @@ import { colors, fontFamily } from "@/theme";
 export const styles = StyleSheet.create({
   container: {
     width: "100%",
-    gap: 10,
+    gap: 3,
   },
   label: {
     color: colors.gray[600],
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     color: colors.black,
     fontFamily: fontFamily.regular,
     fontSize: 16,
-    paddingBottom: 12,
+    paddingBottom: 11,
     borderBottomWidth: 1,
     borderBottomColor: colors.gray[400],
   },

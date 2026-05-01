@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontFamily: fontFamily.medium,
-    color: colors.gray[500],
+    color: colors.gray[600],
     marginBottom: 5,
   },
   status: {
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   target: {
     fontSize: 14,
     fontFamily: fontFamily.medium,
-    color: colors.gray[500],
+    color: colors.gray[600],
   },
   percentage: {
     fontSize: 14,

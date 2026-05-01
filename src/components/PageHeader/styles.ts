@@ -22,6 +22,6 @@ export const styles = StyleSheet.create({
   subtitle: {
     fontSize: 14,
     fontFamily: fontFamily.regular,
-    color: colors.gray[500],
+    color: colors.gray[600],
   },
 });

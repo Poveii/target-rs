@@ -28,7 +28,7 @@ export function Transaction({ data, onRemove }: Props) {
             ? "arrow-upward"
             : "arrow-downward"
         }
-        size={20}
+        size={24}
         color={
           data.type === TransactionTypes.Input
             ? colors.blue[500]

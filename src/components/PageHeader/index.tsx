@@ -28,16 +28,22 @@ export function PageHeader({ title, subtitle, rightButton }: Props) {
               <MaterialIcons
                 name={rightButton.icon}
                 size={24}
-                color={colors.gray[500]}
+                color={colors.gray[600]}
               />
             </TouchableOpacity>
           )
         }
       </View>
 
-
       <Text style={styles.title}>{title}</Text>
-      {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
+      {
+        subtitle
+        && (
+          <Text style={styles.subtitle} numberOfLines={2}>
+            {subtitle}
+          </Text>
+        )
+      }
     </View>
   )
 }

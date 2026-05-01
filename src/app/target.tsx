@@ -10,7 +10,7 @@ export default function Target() {
     <View style={{ flex: 1, padding: 24 }}>
       <PageHeader
         title="Meta"
-        subtitle="Economize para alcançar sua meta financeira"
+        subtitle="Economize para alcançar sua meta financeira."
       />
 
       <View style={{ marginTop: 32, gap: 24 }}>

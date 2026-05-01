@@ -29,6 +29,13 @@ const transactions: TransactionProps[] = [
     description: "CDB de 110% no banco XPTO",
     type: TransactionTypes.Input,
   },
+  {
+    id: "3",
+    value: "R$ 300,00",
+    date: "12/04/26",
+    description: "CDB de 110% no banco XPTO",
+    type: TransactionTypes.Input,
+  },
 ]
 
 export default function InProgress() {
