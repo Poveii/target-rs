@@ -7,10 +7,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 
+import { useTargetDatabase } from "@/database/useTargetDatabase";
+
 export default function Target() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [name, setName] = useState("");
   const [amount, setAmount] = useState(0);
+
+  const targetDatabase = useTargetDatabase();
 
   const params = useLocalSearchParams<{ id?: string }>();
 
@@ -33,6 +37,8 @@ export default function Target() {
 
   async function create() {
     try {
+      await targetDatabase.create({ name, amount });
+
       Alert.alert(
         "Nova Meta",
         "Meta criada com sucesso!",
