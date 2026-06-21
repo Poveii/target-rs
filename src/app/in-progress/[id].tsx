@@ -1,6 +1,7 @@
 import { Alert, View } from "react-native";
 import { useCallback, useState } from "react";
 import { router, useLocalSearchParams, useFocusEffect } from "expo-router";
+import dayjs from "dayjs";
 
 import { Transaction, TransactionProps } from "@/components/Transaction";
 import { PageHeader } from "@/components/PageHeader";
@@ -10,34 +11,13 @@ import { Button } from "@/components/Button";
 import { List } from "@/components/List";
 
 import { useTargetDatabase } from "@/database/useTargetDatabase";
+import { useTransactionsDatabase } from "@/database/useTransactionsDatabase";
 
 import { TransactionTypes } from "@/utils/TransactionTypes";
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
-const transactions: TransactionProps[] = [
-  {
-    id: "1",
-    value: "R$ 20,00",
-    date: "12/04/26",
-    type: TransactionTypes.Output,
-  },
-  {
-    id: "2",
-    value: "R$ 300,00",
-    date: "12/04/26",
-    description: "CDB de 110% no banco XPTO",
-    type: TransactionTypes.Input,
-  },
-  {
-    id: "3",
-    value: "R$ 300,00",
-    date: "12/04/26",
-    description: "CDB de 110% no banco XPTO",
-    type: TransactionTypes.Input,
-  },
-]
-
 export default function InProgress() {
+  const [transactions, setTransactions] = useState<TransactionProps[]>([]);
   const [isFetching, setIsFetching] = useState(true);
   const [details, setDetails] = useState({
     name: "",
@@ -49,8 +29,9 @@ export default function InProgress() {
   const params = useLocalSearchParams<{ id: string }>();
 
   const targetDatabase = useTargetDatabase();
+  const transactionsDatabase = useTransactionsDatabase();
 
-  async function fetchDetails() {
+  async function fetchTargetDetails() {
     try {
       const response = await targetDatabase.show(Number(params.id));
 
@@ -66,10 +47,31 @@ export default function InProgress() {
     }
   }
 
-  async function fetchData() {
-    const fetchDetailsPromise = fetchDetails();
+  async function fetchTransactions() {
+    try {
+      const response = await transactionsDatabase.listByTargetId(
+        Number(params.id),
+      );
 
-    await Promise.all([fetchDetailsPromise]);
+      setTransactions(response.map((item) => ({
+        id: String(item.id),
+        value: numberToCurrency(item.amount),
+        date: dayjs(item.created_at).format("DD/MM/YYYY [às] HH:mm"),
+        description: item.observation,
+        type:
+          item.amount < 0 ? TransactionTypes.Output : TransactionTypes.Input,
+      })));
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível carregar as transações.");
+      console.log(error);
+    }
+  }
+
+  async function fetchData() {
+    const fetchDetailsPromise = fetchTargetDetails();
+    const fetchTransactionsPromise = fetchTransactions();
+
+    await Promise.all([fetchDetailsPromise, fetchTransactionsPromise]);
     setIsFetching(false);
   }
 
