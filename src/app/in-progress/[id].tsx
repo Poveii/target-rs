@@ -1,4 +1,4 @@
-import { Alert, View } from "react-native";
+import { Alert, StatusBar, View } from "react-native";
 import { useCallback, useState } from "react";
 import { router, useLocalSearchParams, useFocusEffect } from "expo-router";
 import dayjs from "dayjs";
@@ -15,6 +15,8 @@ import { useTransactionsDatabase } from "@/database/useTransactionsDatabase";
 
 import { TransactionTypes } from "@/utils/TransactionTypes";
 import { numberToCurrency } from "@/utils/numberToCurrency";
+
+import { colors } from "@/theme";
 
 export default function InProgress() {
   const [transactions, setTransactions] = useState<TransactionProps[]>([]);
@@ -111,6 +113,8 @@ export default function InProgress() {
 
   return (
     <View style={{ flex: 1, padding: 24, gap: 32 }}>
+      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+
       <PageHeader
         title={details.name}
         rightButton={{

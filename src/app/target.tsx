@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert, StatusBar, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 
 import { CurrencyInput } from "@/components/CurrencyInput";
@@ -8,6 +8,8 @@ import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
 
 import { useTargetDatabase } from "@/database/useTargetDatabase";
+
+import { colors } from "@/theme";
 
 export default function Target() {
   const [isProcessing, setIsProcessing] = useState(false);
@@ -129,6 +131,8 @@ export default function Target() {
 
   return (
     <View style={{ flex: 1, padding: 24 }}>
+      <StatusBar barStyle="dark-content" backgroundColor={colors.white} />
+
       <PageHeader
         title="Meta"
         subtitle="Economize para alcançar sua meta financeira."

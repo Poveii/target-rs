@@ -13,6 +13,8 @@ import { useTransactionsDatabase } from "@/database/useTransactionsDatabase";
 
 import { numberToCurrency } from "@/utils/numberToCurrency";
 
+import { colors } from "@/theme";
+
 export default function Index() {
   const [summary, setSummary] = useState<HomeHeaderProps>();
   const [isFetching, setIsFetching] = useState(true);
@@ -85,7 +87,7 @@ export default function Index() {
 
   return (
     <View style={{ flex: 1 }}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.blue[500]} />
 
       <HomeHeader data={summary} />
 
