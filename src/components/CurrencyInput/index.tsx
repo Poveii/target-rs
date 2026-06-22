@@ -16,6 +16,8 @@ export function CurrencyInput({ label, ...rest }: Props) {
       <Input
         style={styles.input}
         placeholderTextColor={colors.gray[400]}
+        cursorColor={colors.black}
+        selectionColor={colors.blue[300]}
         delimiter="."
         separator=","
         precision={2}

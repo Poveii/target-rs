@@ -15,6 +15,8 @@ export function Input({ label, ...rest }: Props) {
       <TextInput
         style={styles.input}
         placeholderTextColor={colors.gray[400]}
+        cursorColor={colors.black}
+        selectionColor={colors.blue[300]}
         {...rest}
       />
     </View>
